@@ -1,7 +1,93 @@
 {
-  "lastChecked": null,
-  "lastUpdated": null,
-  "priceDate": null,
-  "priceSource": null,
-  "issues": {}
+  "lastChecked": "2026-12-25T13:36:17.622Z",
+  "lastUpdated": "2026-12-25",
+  "priceDate": "2026-12-25",
+  "priceSource": "https://eac-finance.com/en/market-summary/",
+  "issues": {
+    "rubex": {
+      "lastClose": {
+        "price": 3.88,
+        "date": "2026-12-25"
+      },
+      "companyEn": "Rubex International for Plastic and Acrylic Manufacturing",
+      "ticker": "RUBX.CA",
+      "entitlementDate": "2026-12-16",
+      "exRightDate": "2026-12-17",
+      "tradingStart": "2026-12-21",
+      "tradingEnd": "2027-01-17",
+      "subStart": "2026-12-21",
+      "subEnd": "2027-01-20",
+      "ratioCalculated": false,
+      "subPrice": 2.55,
+      "ratioPerShare": 0.812745,
+      "ratioPercent": 81.2745,
+      "rightIsins": [
+        "EGS924U1C016"
+      ],
+      "increaseValue": 125000000,
+      "capital": {
+        "before": "153.8 مليون جنيه",
+        "after": "278.8 مليون جنيه",
+        "increase": "125 مليون جنيه"
+      },
+      "rightsCount": "50,000,000 حق",
+      "nominalValue": "2.50 جنيه للسهم",
+      "fees": "0.05 جنيه مصاريف إصدار لكل سهم",
+      "stockIsin": "EGS3A221C018"
+    },
+    "golden-tex": {
+      "lastClose": {
+        "price": 19.97,
+        "date": "2026-12-25"
+      }
+    },
+    "qalaa": {
+      "lastClose": {
+        "price": 0.67,
+        "date": "2026-12-25"
+      },
+      "companyEn": "QALA For Financial Investments",
+      "ticker": "CCAP.CA",
+      "entitlementDate": "2026-12-08",
+      "exRightDate": "2026-12-09",
+      "tradingStart": "2026-12-13",
+      "tradingEnd": "2027-01-06",
+      "subStart": "2026-12-13",
+      "subEnd": "2027-01-12",
+      "ratioCalculated": false,
+      "subPrice": 5,
+      "ratioPerShare": 0.1830220250308532,
+      "ratioPercent": 18.3022,
+      "rightIsins": [
+        "EGS924R1C011",
+        "EGS924S1C010"
+      ],
+      "increaseValue": 3867680000,
+      "capital": {
+        "before": "21.13 مليار جنيه",
+        "after": "25 مليار جنيه",
+        "increase": "3.87 مليار جنيه"
+      },
+      "rightsCount": "773,536,000 حق",
+      "nominalValue": "5.00 جنيه للسهم",
+      "fees": "لا توجد مصاريف إصدار",
+      "stockIsin": "EGS73541C012"
+    },
+    "delta-insurance": {
+      "lastClose": {
+        "price": 6.39,
+        "date": "2026-12-25"
+      },
+      "subPrice": 4,
+      "entitlementDate": "2026-12-13",
+      "subStart": "2026-12-16",
+      "subEnd": "2026-12-31",
+      "ratioPerShare": 0.363636,
+      "ratioPercent": 36.3636,
+      "ratioCalculated": false,
+      "stockIsin": "EGS63031C016",
+      "ticker": "DEIN.CA",
+      "companyEn": "Delta Insurance"
+    }
+  }
 }
