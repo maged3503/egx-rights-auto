@@ -94,9 +94,6 @@ function renderRights() {
     ),
   );
 
-  document.querySelector("#totalRights").textContent = formatNumber(allRights.length, 0);
-  document.querySelector("#openRights").textContent =
-    formatNumber(allRights.filter((right) => getStatus(right, today).relevant).length, 0);
   document.querySelector("#rightsTableBody").innerHTML = filtered.length
     ? filtered.map((right) => rowHtml(right, today)).join("")
     : '<tr><td colspan="10" class="empty">لا توجد حقوق تطابق البحث أو التصفية.</td></tr>';
