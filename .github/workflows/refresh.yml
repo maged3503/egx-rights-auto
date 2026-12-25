@@ -1,30 +1,68 @@
-name: Refresh EGX Rights Feed
+name: Refresh EGX Rights Data
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/30 7-13 * * 0-4"
+    - cron: "0 16 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: egx-rights-refresh
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Refresh configured data feed
-        env:
-          DATA_FEED_URL: ${{ vars.DATA_FEED_URL }}
-        run: node scripts/refresh-feed.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      - name: Commit feed updates
+      - name: Test data updater
+        run: node scripts/self-test.mjs
+
+      - name: Refresh EGX prices and rights announcements
+        id: refresh
+        continue-on-error: true
+        run: node scripts/update-data.mjs
+
+      - name: Build website data
+        run: node scripts/build-rights-data.mjs
+
+      - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/feed.json
+          git add data/overrides.json data/discovered.json data/update-log.json data/rights.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh EGX rights feed"
+            git commit -m "chore: refresh EGX rights data"
             git push
           fi
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Prepare public site
+        run: |
+          mkdir -p dist/data
+          cp index.html app.js styles.css dist/
+          cp data/rights.json dist/data/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

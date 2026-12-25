@@ -25,8 +25,13 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare public site
+        run: |
+          mkdir -p dist/data
+          cp index.html app.js styles.css dist/
+          cp data/rights.json dist/data/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
