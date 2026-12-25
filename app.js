@@ -38,6 +38,15 @@ function currentIsoDate() {
   }).format(new Date());
 }
 
+function previousBusinessDay(value) {
+  const date = parseDate(value);
+  if (!date) return null;
+  do {
+    date.setUTCDate(date.getUTCDate() - 1);
+  } while (date.getUTCDay() === 5 || date.getUTCDay() === 6);
+  return date.toISOString().slice(0, 10);
+}
+
 function getStatus(right, today) {
   if (right.tradingStart <= today && right.tradingEnd >= today) {
     return { label: "تداول الحق قائم", tone: "active", relevant: true };
@@ -105,6 +114,7 @@ function renderRights() {
   ).join("");
   if (allRights.some((right) => right.id === selectedId)) select.value = selectedId;
   updateCalculator();
+  checkBrowserAlerts();
 }
 
 function updateCalculator() {
@@ -150,6 +160,48 @@ async function loadRights() {
   }
 }
 
+function checkBrowserAlerts() {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const today = currentIsoDate();
+  const alerted = JSON.parse(localStorage.getItem("egx-rights-alerts") || "{}");
+  let changed = false;
+
+  for (const right of allRights) {
+    for (const [field, label] of [
+      ["tradingEnd", "نهاية تداول الحق"],
+      ["subEnd", "نهاية الاكتتاب"],
+    ]) {
+      const deadline = right[field];
+      if (!deadline || previousBusinessDay(deadline) !== today) continue;
+      const key = `${right.id}:${field}:${deadline}`;
+      if (alerted[key]) continue;
+      new Notification("EGX-RIGHTS — تنبيه موعد", {
+        body: `${right.shortName || right.company}: ${label} بتاريخ ${formatDate(deadline)}.`,
+        icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Crect x='8' y='2' width='26' height='28' rx='3' fill='%2314253d'/%3E%3Crect x='2' y='4' width='7' height='23' rx='2' fill='%23bc301e'/%3E%3C/svg%3E",
+      });
+      alerted[key] = new Date().toISOString();
+      changed = true;
+    }
+  }
+
+  if (changed) localStorage.setItem("egx-rights-alerts", JSON.stringify(alerted));
+}
+
+async function enableBrowserAlerts() {
+  if (!("Notification" in window)) {
+    document.querySelector("#notificationNote").textContent = "هذا المتصفح لا يدعم الإشعارات.";
+    return;
+  }
+  const permission = await Notification.requestPermission();
+  const note = document.querySelector("#notificationNote");
+  if (permission === "granted") {
+    note.textContent = "تم تفعيل تنبيهات المتصفح. يجب أن يكون الموقع مفتوحًا وقت موعد التنبيه.";
+    checkBrowserAlerts();
+  } else {
+    note.textContent = "لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح.";
+  }
+}
+
 function exportCsv() {
   const today = currentIsoDate();
   const headers = ["الشركة", "الرمز", "آخر سعر للحق", "سعر الاكتتاب", "نسبة الاستحقاق", "بداية تداول الحق", "نهاية تداول الحق", "بداية الاكتتاب", "نهاية الاكتتاب", "الحالة"];
@@ -192,6 +244,7 @@ document.querySelectorAll(".filter").forEach((button) => {
   });
 });
 document.querySelector("#refreshButton").addEventListener("click", loadRights);
+document.querySelector("#notificationButton").addEventListener("click", enableBrowserAlerts);
 document.querySelector("#exportButton").addEventListener("click", exportCsv);
 document.querySelector("#calculatorRight").addEventListener("change", updateCalculator);
 document.querySelector("#ownedShares").addEventListener("input", updateCalculator);

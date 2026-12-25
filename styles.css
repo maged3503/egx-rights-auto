@@ -97,6 +97,9 @@ input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rg
 .refresh-button:hover { background: #195d47; }
 .export-button { min-height: 42px; padding-inline: 15px; border: 1px solid var(--line); background: var(--card); color: var(--ink); white-space: nowrap; }
 .export-button:hover { border-color: var(--green); color: var(--green); }
+.notify-button { min-height: 42px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--green); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.notify-button:hover { border-color: var(--green); background: var(--green-soft); }
+.notification-note { margin: -10px 0 14px; color: var(--muted); font-size: 11px; }
 
 .table-card { overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: var(--card); }
 .table-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px; }
@@ -142,7 +145,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; padding: 17px
   main { width: min(100% - 22px, 1160px); margin-top: 16px; }
   .toolbar { align-items: stretch; }
   .filters { overflow-x: auto; }
-  .refresh-button, .export-button { flex: 1; }
+  .notify-button, .refresh-button, .export-button { flex: 1; }
   .table-heading { align-items: flex-start; flex-direction: column; }
   .rights-table th, .rights-table td { padding: 10px; }
   .calculator-panel { padding: 17px; }

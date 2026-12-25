@@ -10,6 +10,15 @@
 
 يعرض الموقع الحقوق في جدول مرتب تنازليًا حسب بداية تداول الحق، ويتيح تصدير الجدول إلى CSV متوافق مع Excel.
 
+## تنبيهات مواعيد الانتهاء
+
+- يمكن تفعيل إشعارات المتصفح من زر **تفعيل تنبيهات المتصفح**. يجب السماح بها وإبقاء الموقع مفتوحًا وقت التنبيه.
+- يفحص GitHub Actions المواعيد يوميًا، ويرسل رسالة عبر Resend في يوم العمل السابق لانتهاء تداول الحق أو الاكتتاب. الجمعة والسبت مستثنيان؛ لا يُطبّق تقويم الإجازات الرسمية.
+- في **Settings → Secrets and variables → Actions → New repository secret** أضف:
+  - `RESEND_API_KEY`: مفتاح API من حساب Resend.
+  - `ALERT_EMAILS`: عناوين المستلمين مفصولة بفواصل.
+  - إعداد الاختبار يستخدم `onboarding@resend.dev`، وResend يسمح به للإرسال التجريبي إلى عنوان البريد المرتبط بحساب Resend فقط. للإرسال إلى مستلمين آخرين، يلزم توثيق نطاق وإضافة `RESEND_FROM` كـ GitHub Secret بعنوان الإرسال الموثق.
+
 ## إتاحة الموقع على الإنترنت
 
 من **Settings → Pages → Build and deployment** اختر **Source: GitHub Actions**. ينشر سير العمل الموقع على:
@@ -26,6 +35,7 @@ python3 -m http.server 8080
 
 ```bash
 node scripts/self-test.mjs
+node scripts/test-alerts.mjs
 node scripts/update-data.mjs
 node scripts/build-rights-data.mjs
 ```
