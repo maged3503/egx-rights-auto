@@ -16,6 +16,16 @@ function formatDate(value) {
   return new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium" }).format(date);
 }
 
+function safeHttpUrl(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 async function loadFeed() {
   const statusText = document.querySelector("#statusText");
   const rows = document.querySelector("#rightsRows");
@@ -35,8 +45,9 @@ async function loadFeed() {
     } else {
       rows.innerHTML = rights.map((item) => {
         const sourceName = escapeHtml(item.source || "غير محدد");
-        const sourceLink = item.source_url
-          ? `<a href="${escapeHtml(item.source_url)}" target="_blank" rel="noreferrer">${sourceName}</a>`
+        const safeSourceUrl = safeHttpUrl(item.source_url);
+        const sourceLink = safeSourceUrl
+          ? `<a href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="noreferrer">${sourceName}</a>`
           : sourceName;
 
         return `<tr>
