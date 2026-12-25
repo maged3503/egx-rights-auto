@@ -37,7 +37,7 @@
       </div>
     </section>
 
-    <section class="toolbar" id="rights">
+    <section class="toolbar">
       <div class="search-box">
         <label for="searchInput">ابحث عن شركة أو رمز</label>
         <input id="searchInput" type="search" placeholder="مثال: القلعة أو CCAP">
@@ -48,10 +48,35 @@
         <button class="filter" type="button" data-filter="closed">منتهية</button>
       </div>
       <button class="refresh-button" id="refreshButton" type="button">تحديث البيانات</button>
+      <button class="export-button" id="exportButton" type="button">تحميل CSV</button>
     </section>
 
-    <section class="rights-grid" id="rightsGrid" aria-live="polite">
-      <div class="loading">يتم تحميل حقوق الاكتتاب...</div>
+    <section class="table-card" id="rights" aria-live="polite">
+      <div class="table-heading">
+        <h2>جدول حقوق الاكتتاب</h2>
+        <span>مرتب من الأحدث حسب بداية تداول الحق</span>
+      </div>
+      <div class="table-scroll">
+        <table class="rights-table">
+          <thead>
+            <tr>
+              <th>الشركة / الرمز</th>
+              <th>آخر سعر للحق</th>
+              <th>سعر الاكتتاب</th>
+              <th>نسبة الاستحقاق</th>
+              <th>بداية تداول الحق</th>
+              <th>نهاية تداول الحق</th>
+              <th>بداية الاكتتاب</th>
+              <th>نهاية الاكتتاب</th>
+              <th>الحالة</th>
+              <th>التفاصيل</th>
+            </tr>
+          </thead>
+          <tbody id="rightsTableBody">
+            <tr><td colspan="10" class="empty">يتم تحميل حقوق الاكتتاب...</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="calculator-panel" id="calculator">

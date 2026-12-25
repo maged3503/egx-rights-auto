@@ -50,48 +50,32 @@ function getStatus(right, today) {
   return { label: "موعد قادم", tone: "soon", relevant: true };
 }
 
-function cardHtml(right, today) {
+function rowHtml(right, today) {
   const status = getStatus(right, today);
   const ratio = right.ratioPercent ?? (right.ratioPerShare == null ? null : right.ratioPerShare * 100);
-  const capitalIncrease = right.capital?.increase ?? "غير متاح";
-  const lastClose = right.lastClose?.price == null
-    ? ""
-    : `<p class="last-price">آخر إغلاق مسجل: ${formatNumber(right.lastClose.price)} جنيه${right.lastClose.date ? ` · ${formatDate(right.lastClose.date)}` : ""}</p>`;
   const notes = Array.isArray(right.notes) ? right.notes : [];
+  const lastClose = right.lastClose?.price == null
+    ? "غير متاح"
+    : `${formatNumber(right.lastClose.price, 4)}${right.lastClose.date ? `<small>${formatDate(right.lastClose.date)}</small>` : ""}`;
+  const details = [
+    right.highlight || right.priceBreakdown,
+    right.rightsCount ? `عدد الحقوق: ${right.rightsCount}` : "",
+    right.nominalValue ? `القيمة الاسمية: ${right.nominalValue}` : "",
+    ...notes
+  ].filter(Boolean);
 
-  return `<article class="right-card">
-    <div class="right-card-head">
-      <div class="company">
-        <span class="monogram">${escapeHtml(right.monogram || right.company?.[0] || "ح")}</span>
-        <div>
-          <h2>${escapeHtml(right.shortName || right.company || "شركة غير معروفة")}</h2>
-          <span class="ticker">${escapeHtml(right.ticker || "")}</span>
-        </div>
-      </div>
-      <span class="status-badge ${status.tone}">${status.label}</span>
-    </div>
-    <p class="right-name">${escapeHtml(right.rightName || "حق اكتتاب")}</p>
-    <div class="metrics">
-      <div class="metric"><span>سعر الاكتتاب</span><strong>${right.subPrice == null ? "غير متاح" : `${formatNumber(right.subPrice, 4)} جنيه`}</strong></div>
-      <div class="metric"><span>نسبة الاستحقاق</span><strong>${ratio == null ? "غير متاح" : `${formatNumber(ratio, 2)}٪`}</strong></div>
-      <div class="metric"><span>قيمة الزيادة</span><strong>${escapeHtml(capitalIncrease)}</strong></div>
-    </div>
-    <div class="date-strip">
-      <div class="date-item"><span>فترة تداول الحق</span><strong>${formatDate(right.tradingStart)} — ${formatDate(right.tradingEnd)}</strong></div>
-      <div class="date-item"><span>فترة الاكتتاب</span><strong>${formatDate(right.subStart)} — ${formatDate(right.subEnd)}</strong></div>
-    </div>
-    <details>
-      <summary>تفاصيل الحق</summary>
-      <div class="details-body">
-        <p>${escapeHtml(right.highlight || right.priceBreakdown || "راجع نشرة الاكتتاب لمعرفة التفاصيل.")}</p>
-        ${right.rightsCount ? `<p><strong>عدد الحقوق:</strong> ${escapeHtml(right.rightsCount)}</p>` : ""}
-        ${right.nominalValue ? `<p><strong>القيمة الاسمية:</strong> ${escapeHtml(right.nominalValue)}</p>` : ""}
-        ${right.ratioNote ? `<p><strong>النسبة:</strong> ${escapeHtml(right.ratioNote)}</p>` : ""}
-        ${lastClose}
-        ${notes.length ? `<ul>${notes.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}
-      </div>
-    </details>
-  </article>`;
+  return `<tr>
+    <td class="company-cell"><strong>${escapeHtml(right.shortName || right.company || "شركة غير معروفة")}</strong><small dir="ltr">${escapeHtml(right.ticker || "")}</small></td>
+    <td>${lastClose}</td>
+    <td>${right.subPrice == null ? "غير متاح" : formatNumber(right.subPrice, 4)}</td>
+    <td>${ratio == null ? "غير متاح" : `${formatNumber(ratio, 2)}٪`}</td>
+    <td>${formatDate(right.tradingStart)}</td>
+    <td>${formatDate(right.tradingEnd)}</td>
+    <td>${formatDate(right.subStart)}</td>
+    <td>${formatDate(right.subEnd)}</td>
+    <td><span class="status-badge ${status.tone}">${status.label}</span></td>
+    <td>${details.length ? `<details class="row-details"><summary>عرض</summary><ul>${details.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></details>` : "—"}</td>
+  </tr>`;
 }
 
 function renderRights() {
@@ -104,14 +88,18 @@ function renderRights() {
       (selectedFilter === "closed" && !status.relevant);
     const searchText = `${right.company ?? ""} ${right.shortName ?? ""} ${right.companyEn ?? ""} ${right.ticker ?? ""}`.toLocaleLowerCase("ar");
     return matchesFilter && searchText.includes(query);
-  });
+  }).sort((a, b) =>
+    String(b.tradingStart ?? b.entitlementDate ?? "").localeCompare(
+      String(a.tradingStart ?? a.entitlementDate ?? ""),
+    ),
+  );
 
   document.querySelector("#totalRights").textContent = formatNumber(allRights.length, 0);
   document.querySelector("#openRights").textContent =
     formatNumber(allRights.filter((right) => getStatus(right, today).relevant).length, 0);
-  document.querySelector("#rightsGrid").innerHTML = filtered.length
-    ? filtered.map((right) => cardHtml(right, today)).join("")
-    : '<div class="empty">لا توجد حقوق تطابق البحث أو التصفية.</div>';
+  document.querySelector("#rightsTableBody").innerHTML = filtered.length
+    ? filtered.map((right) => rowHtml(right, today)).join("")
+    : '<tr><td colspan="10" class="empty">لا توجد حقوق تطابق البحث أو التصفية.</td></tr>';
 
   const select = document.querySelector("#calculatorRight");
   const selectedId = select.value;
@@ -159,10 +147,42 @@ async function loadRights() {
   } catch (error) {
     connection.classList.add("error");
     connectionText.textContent = "تعذر تحميل البيانات";
-    document.querySelector("#rightsGrid").innerHTML =
-      '<div class="empty">تعذر تحميل بيانات الحقوق. أعد المحاولة بعد قليل.</div>';
+    document.querySelector("#rightsTableBody").innerHTML =
+      '<tr><td colspan="10" class="empty">تعذر تحميل بيانات الحقوق. أعد المحاولة بعد قليل.</td></tr>';
     console.error("Could not load EGX rights data:", error);
   }
+}
+
+function exportCsv() {
+  const today = currentIsoDate();
+  const headers = ["الشركة", "الرمز", "آخر سعر للحق", "سعر الاكتتاب", "نسبة الاستحقاق", "بداية تداول الحق", "نهاية تداول الحق", "بداية الاكتتاب", "نهاية الاكتتاب", "الحالة"];
+  const records = [...allRights].sort((a, b) =>
+    String(b.tradingStart ?? b.entitlementDate ?? "").localeCompare(
+      String(a.tradingStart ?? a.entitlementDate ?? ""),
+    ),
+  );
+  const rows = records.map((right) => [
+    right.shortName || right.company || "",
+    right.ticker || "",
+    right.lastClose?.price ?? "",
+    right.subPrice ?? "",
+    right.ratioPercent ?? (right.ratioPerShare == null ? "" : right.ratioPerShare * 100),
+    right.tradingStart || "",
+    right.tradingEnd || "",
+    right.subStart || "",
+    right.subEnd || "",
+    getStatus(right, today).label,
+  ]);
+  const csv = [headers, ...rows]
+    .map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(","))
+    .join("\r\n");
+  const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `egx-rights-${today}.csv`;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
 document.querySelector("#searchInput").addEventListener("input", renderRights);
@@ -175,6 +195,7 @@ document.querySelectorAll(".filter").forEach((button) => {
   });
 });
 document.querySelector("#refreshButton").addEventListener("click", loadRights);
+document.querySelector("#exportButton").addEventListener("click", exportCsv);
 document.querySelector("#calculatorRight").addEventListener("change", updateCalculator);
 document.querySelector("#ownedShares").addEventListener("input", updateCalculator);
 

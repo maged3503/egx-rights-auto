@@ -8,6 +8,8 @@
 
 تُحفظ البيانات المحدثة في `data/rights.json`، وتعيد الصفحة تحميلها كل دقيقة. يمكن بدء تحديث يدوي من **Actions → Refresh EGX Rights Data → Run workflow**.
 
+يعرض الموقع الحقوق في جدول مرتب تنازليًا حسب بداية تداول الحق، ويتيح تصدير الجدول إلى CSV متوافق مع Excel.
+
 ## إتاحة الموقع على الإنترنت
 
 من **Settings → Pages → Build and deployment** اختر **Source: GitHub Actions**. ينشر سير العمل الموقع على:
