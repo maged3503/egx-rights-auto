@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="300">
+  <title>حقوق الاكتتاب - البورصة المصرية</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">اللوحة المباشرة</p>
+      <h1>حقوق الاكتتاب في البورصة المصرية</h1>
+    </div>
+    <div class="status" id="status">
+      <span class="status-dot"></span>
+      <span id="statusText">جاري التحميل...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards" aria-label="مؤشرات السوق">
+      <article class="card market-card">
+        <h2>EGX 30</h2>
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+        </div>
+      </article>
+      <article class="card market-card">
+        <h2>EGX 70 EWI</h2>
+        <div class="tradingview-widget-container" data-symbol="EGX:EGX70">
+          <div class="tradingview-widget-container__widget"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">المصدر والبيانات</p>
+          <h2>سجل حقوق الاكتتاب</h2>
+        </div>
+        <button id="refreshButton" type="button">تحديث الآن</button>
+      </div>
+
+      <div class="notice" id="feedNotice">
+        لا توجد بيانات مضافة بعد. أضف متغير <code>DATA_FEED_URL</code> ليتم التحديث تلقائيًا.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الرمز</th>
+              <th>الشركة</th>
+              <th>سعر الاشتراك</th>
+              <th>النسبة</th>
+              <th>بداية الاكتتاب</th>
+              <th>نهاية الاكتتاب</th>
+              <th>المصدر</th>
+            </tr>
+          </thead>
+          <tbody id="rightsRows">
+            <tr><td colspan="7" class="empty">لا توجد بيانات حالية</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="updated">آخر تحديث للبيانات: <span id="lastUpdated">-</span></p>
+    </section>
+
+    <section class="card sources">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">مصادر مباشرة</p>
+          <h2>تابع السوق من مصدر آخر</h2>
+        </div>
+      </div>
+      <div class="source-grid">
+        <a href="https://www.tradingview.com/symbols/EGX30/" target="_blank" rel="noreferrer">TradingView — EGX 30</a>
+        <a href="https://www.investing.com/indices/egx30" target="_blank" rel="noreferrer">Investing.com — EGX 30</a>
+        <a href="https://www.google.com/search?q=%D8%B4%D8%B1%D9%83%D8%A9+%D9%85%D9%8A%D8%B1%D8%A7%D8%AC+%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9%D8%A7%D8%AA+%D9%84%D8%AA%D8%AF%D8%A7%D9%88%D9%84+%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D8%A7%D9%82+%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9" target="_blank" rel="noreferrer">شركة ميراج — البحث الرسمي</a>
+        <a href="https://www.google.com/search?q=%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A9+%D9%84%D9%84%D8%A3%D9%88%D8%B1%D8%A7%D9%82+%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9" target="_blank" rel="noreferrer">العربية الأفريقية — البحث الرسمي</a>
+        <a href="https://www.google.com/search?q=%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%A3%D9%88%D9%86+%D9%84%D8%A7%D9%8A%D9%86+%D9%84%D8%AA%D8%AF%D8%A7%D9%88%D9%84+%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D8%A7%D9%82+%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9" target="_blank" rel="noreferrer">عربية أون لاين — البحث الرسمي</a>
+        <a href="https://www.egx.com.eg/" target="_blank" rel="noreferrer">البورصة المصرية — المصدر الرسمي</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+name: Refresh EGX Rights Feed
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refresh configured data feed
+        env:
+          DATA_FEED_URL: ${{ vars.DATA_FEED_URL }}
+        run: node scripts/refresh-feed.mjs
+
+      - name: Commit feed updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/feed.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh EGX rights feed"
+            git push
+          fi
