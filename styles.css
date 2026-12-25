@@ -136,26 +136,9 @@ td a { color: var(--blue); font-weight: 700; }
 .empty { text-align: center; color: var(--muted); padding: 34px; }
 .updated { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
 
-.source-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.source-grid a {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 12px;
-  color: var(--blue);
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.source-grid a:hover { background: #f5f9fd; }
-
 @media (max-width: 760px) {
   .topbar { align-items: flex-start; flex-direction: column; gap: 18px; }
-  .cards, .source-grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
   .market-card { height: 260px; }
   main { margin-top: 16px; }
 }
