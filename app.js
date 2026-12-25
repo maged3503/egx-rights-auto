@@ -16,16 +16,6 @@ function formatDate(value) {
   return new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium" }).format(date);
 }
 
-function safeHttpUrl(value) {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
-  } catch {
-    return null;
-  }
-}
-
 async function loadFeed() {
   const statusText = document.querySelector("#statusText");
   const rows = document.querySelector("#rightsRows");
@@ -40,16 +30,10 @@ async function loadFeed() {
     const rights = Array.isArray(feed.rights) ? feed.rights : [];
 
     if (!rights.length) {
-      rows.innerHTML = '<tr><td colspan="7" class="empty">لا توجد بيانات حقوق اكتتاب نشطة</td></tr>';
+      rows.innerHTML = '<tr><td colspan="6" class="empty">لا توجد بيانات حقوق اكتتاب نشطة</td></tr>';
       notice.classList.remove("hidden");
     } else {
       rows.innerHTML = rights.map((item) => {
-        const sourceName = escapeHtml(item.source || "غير محدد");
-        const safeSourceUrl = safeHttpUrl(item.source_url);
-        const sourceLink = safeSourceUrl
-          ? `<a href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="noreferrer">${sourceName}</a>`
-          : sourceName;
-
         return `<tr>
           <td><strong>${escapeHtml(item.symbol || "-")}</strong></td>
           <td>${escapeHtml(item.name || "-")}</td>
@@ -57,7 +41,6 @@ async function loadFeed() {
           <td>${escapeHtml(item.subscription_ratio || "-")}</td>
           <td>${formatDate(item.subscription_start)}</td>
           <td>${formatDate(item.subscription_end)}</td>
-          <td>${sourceLink}</td>
         </tr>`;
       }).join("");
       notice.classList.add("hidden");
@@ -67,7 +50,7 @@ async function loadFeed() {
       feed.updated_at ? new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "medium" }).format(new Date(feed.updated_at)) : "-";
     statusText.textContent = "متصل وتحديث تلقائي";
   } catch (error) {
-    rows.innerHTML = '<tr><td colspan="7" class="empty">تعذر تحميل بيانات حقوق الاكتتاب</td></tr>';
+    rows.innerHTML = '<tr><td colspan="6" class="empty">تعذر تحميل بيانات حقوق الاكتتاب</td></tr>';
     statusText.textContent = "المصدر غير متاح";
   }
 
