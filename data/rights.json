@@ -24,7 +24,7 @@
       "marketOpenPrice": 31.42,
       "lastClose": {
         "price": 19.97,
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       },
       "ratioPercent": 250.05,
       "ratioPerShare": 2.5005,
@@ -77,7 +77,7 @@
       "marketOpenPrice": 0.465,
       "lastClose": {
         "price": 0.67,
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       },
       "ratioPercent": 18.3022,
       "ratioPerShare": 0.1830220250308532,
@@ -131,7 +131,7 @@
       "marketOpenPrice": 4.66,
       "lastClose": {
         "price": 6.39,
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       },
       "ratioPercent": 36.3636,
       "ratioPerShare": 0.363636,
@@ -183,7 +183,7 @@
       "marketOpenPrice": 6.07,
       "lastClose": {
         "price": 3.88,
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       },
       "ratioPercent": 81.2745,
       "ratioPerShare": 0.812745,
@@ -264,6 +264,6 @@
       "highlight": "أكبر طرح بعدد الحقوق: 3.25 مليار حق بقيمة اسمية 20 قرشًا، تداولها يبدأ 3 يناير 2027."
     }
   ],
-  "updated_at": "2026-12-25T16:39:41.504Z",
+  "updated_at": "2026-12-26T16:31:19.019Z",
   "update_status": "ok"
 }
