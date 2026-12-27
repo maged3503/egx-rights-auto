@@ -1,12 +1,12 @@
 {
-  "lastChecked": "2026-12-27T11:30:00.683Z",
+  "lastChecked": "2026-12-27T12:02:09.259Z",
   "lastUpdated": "2026-12-27",
   "priceDate": "2026-12-27",
   "priceSource": "https://eac-finance.com/en/market-summary/",
   "issues": {
     "rubex": {
       "lastClose": {
-        "price": 3.62,
+        "price": 3.55,
         "date": "2026-12-27"
       },
       "companyEn": "Rubex International for Plastic and Acrylic Manufacturing",
@@ -37,13 +37,13 @@
     },
     "golden-tex": {
       "lastClose": {
-        "price": 19.66,
+        "price": 19.61,
         "date": "2026-12-27"
       }
     },
     "qalaa": {
       "lastClose": {
-        "price": 0.73,
+        "price": 0.72,
         "date": "2026-12-27"
       },
       "companyEn": "QALA For Financial Investments",
