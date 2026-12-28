@@ -23,8 +23,8 @@
       "priceBreakdown": "القيمة الاسمية 10 جنيهات للسهم، دون مصاريف إصدار، مع السماح بالسداد نقدًا أو من الأرصدة الدائنة.",
       "marketOpenPrice": 31.42,
       "lastClose": {
-        "price": 19.45,
-        "date": "2026-12-27"
+        "price": 19.44,
+        "date": "2026-12-28"
       },
       "ratioPercent": 250.05,
       "ratioPerShare": 2.5005,
@@ -76,8 +76,8 @@
       "priceBreakdown": "القيمة الاسمية 5 جنيهات للسهم، دون مصاريف إصدار.",
       "marketOpenPrice": 0.465,
       "lastClose": {
-        "price": 0.7,
-        "date": "2026-12-27"
+        "price": 0.68,
+        "date": "2026-12-28"
       },
       "ratioPercent": 18.3022,
       "ratioPerShare": 0.1830220250308532,
@@ -131,7 +131,7 @@
       "marketOpenPrice": 4.66,
       "lastClose": {
         "price": 6.39,
-        "date": "2026-12-27"
+        "date": "2026-12-28"
       },
       "ratioPercent": 36.3636,
       "ratioPerShare": 0.363636,
@@ -182,8 +182,8 @@
       "priceBreakdown": "2.50 جنيه قيمة اسمية + 0.05 جنيه مصاريف إصدار للسهم (الإجمالي 2.55 جنيه).",
       "marketOpenPrice": 6.07,
       "lastClose": {
-        "price": 3.5,
-        "date": "2026-12-27"
+        "price": 3.55,
+        "date": "2026-12-28"
       },
       "ratioPercent": 81.2745,
       "ratioPerShare": 0.812745,
@@ -216,7 +216,7 @@
       "id": "electro-cables",
       "company": "الكابلات الكهربائية المصرية",
       "shortName": "الكابلات الكهربائية",
-      "companyEn": "Egyptian Electrical Cables",
+      "companyEn": "Electro Cable Egypt",
       "ticker": "ELEC.CA",
       "sector": "صناعات كهربائية",
       "rightName": "حق اكتتاب شركة الكابلات الكهربائية المصرية",
@@ -236,8 +236,8 @@
       "priceBreakdown": "القيمة الاسمية 20 قرشًا للسهم (0.20 جنيه)، دون مصاريف إصدار.",
       "marketOpenPrice": null,
       "lastClose": null,
-      "ratioPercent": 98,
-      "ratioPerShare": 0.98,
+      "ratioPercent": 98.0824,
+      "ratioPerShare": 0.980824,
       "ratioCalculated": false,
       "ratioNote": "نحو 98% من الأسهم المملوكة قبل الزيادة (0.98 حق لكل سهم).",
       "capital": {
@@ -264,6 +264,6 @@
       "highlight": "أكبر طرح بعدد الحقوق: 3.25 مليار حق بقيمة اسمية 20 قرشًا، تداولها يبدأ 3 يناير 2027."
     }
   ],
-  "updated_at": "2026-12-27T16:32:03.001Z",
+  "updated_at": "2026-12-28T08:20:50.184Z",
   "update_status": "ok"
 }

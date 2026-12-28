@@ -1,13 +1,13 @@
 {
-  "lastChecked": "2026-12-27T16:32:03.001Z",
-  "lastUpdated": "2026-12-27",
-  "priceDate": "2026-12-27",
+  "lastChecked": "2026-12-28T08:20:50.184Z",
+  "lastUpdated": "2026-12-28",
+  "priceDate": "2026-12-28",
   "priceSource": "https://eac-finance.com/en/market-summary/",
   "issues": {
     "rubex": {
       "lastClose": {
-        "price": 3.5,
-        "date": "2026-12-27"
+        "price": 3.55,
+        "date": "2026-12-28"
       },
       "companyEn": "Rubex International for Plastic and Acrylic Manufacturing",
       "ticker": "RUBX.CA",
@@ -37,14 +37,14 @@
     },
     "golden-tex": {
       "lastClose": {
-        "price": 19.45,
-        "date": "2026-12-27"
+        "price": 19.44,
+        "date": "2026-12-28"
       }
     },
     "qalaa": {
       "lastClose": {
-        "price": 0.7,
-        "date": "2026-12-27"
+        "price": 0.68,
+        "date": "2026-12-28"
       },
       "companyEn": "QALA For Financial Investments",
       "ticker": "CCAP.CA",
@@ -76,7 +76,7 @@
     "delta-insurance": {
       "lastClose": {
         "price": 6.39,
-        "date": "2026-12-27"
+        "date": "2026-12-28"
       },
       "subPrice": 4,
       "entitlementDate": "2026-12-13",
@@ -88,6 +88,18 @@
       "stockIsin": "EGS63031C016",
       "ticker": "DEIN.CA",
       "companyEn": "Delta Insurance"
+    },
+    "electro-cables": {
+      "subPrice": 0.2,
+      "entitlementDate": "2026-12-29",
+      "subStart": "2027-01-03",
+      "subEnd": "2027-02-01",
+      "ratioPerShare": 0.980824,
+      "ratioPercent": 98.0824,
+      "ratioCalculated": false,
+      "stockIsin": "EGS3G231C011",
+      "ticker": "ELEC.CA",
+      "companyEn": "Electro Cable Egypt"
     }
   }
 }
