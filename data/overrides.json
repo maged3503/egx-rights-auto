@@ -1,12 +1,12 @@
 {
-  "lastChecked": "2026-12-28T12:39:42.332Z",
+  "lastChecked": "2026-12-28T13:53:30.587Z",
   "lastUpdated": "2026-12-28",
   "priceDate": "2026-12-28",
   "priceSource": "https://eac-finance.com/en/market-summary/",
   "issues": {
     "rubex": {
       "lastClose": {
-        "price": 3.7,
+        "price": 3.79,
         "date": "2026-12-28"
       },
       "companyEn": "Rubex International for Plastic and Acrylic Manufacturing",
@@ -37,7 +37,7 @@
     },
     "golden-tex": {
       "lastClose": {
-        "price": 18.9,
+        "price": 18.89,
         "date": "2026-12-28"
       }
     },
