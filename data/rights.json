@@ -23,8 +23,8 @@
       "priceBreakdown": "القيمة الاسمية 10 جنيهات للسهم، دون مصاريف إصدار، مع السماح بالسداد نقدًا أو من الأرصدة الدائنة.",
       "marketOpenPrice": 31.42,
       "lastClose": {
-        "price": 19.58,
-        "date": "2026-12-30"
+        "price": 19.3,
+        "date": "2026-12-31"
       },
       "ratioPercent": 250.05,
       "ratioPerShare": 2.5005,
@@ -76,8 +76,8 @@
       "priceBreakdown": "القيمة الاسمية 5 جنيهات للسهم، دون مصاريف إصدار.",
       "marketOpenPrice": 0.465,
       "lastClose": {
-        "price": 0.59,
-        "date": "2026-12-30"
+        "price": 0.56,
+        "date": "2026-12-31"
       },
       "ratioPercent": 18.3022,
       "ratioPerShare": 0.1830220250308532,
@@ -182,8 +182,8 @@
       "priceBreakdown": "2.50 جنيه قيمة اسمية + 0.05 جنيه مصاريف إصدار للسهم (الإجمالي 2.55 جنيه).",
       "marketOpenPrice": 6.07,
       "lastClose": {
-        "price": 3.61,
-        "date": "2026-12-30"
+        "price": 3.46,
+        "date": "2026-12-31"
       },
       "ratioPercent": 81.2745,
       "ratioPerShare": 0.812745,
@@ -264,6 +264,6 @@
       "highlight": "أكبر طرح بعدد الحقوق: 3.25 مليار حق بقيمة اسمية 20 قرشًا، تداولها يبدأ 3 يناير 2027."
     }
   ],
-  "updated_at": "2026-12-30T17:22:00.119Z",
-  "update_status": "partial"
+  "updated_at": "2026-12-31T08:46:27.899Z",
+  "update_status": "ok"
 }
