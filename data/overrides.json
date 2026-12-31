@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-31T12:37:39.696Z",
+  "lastChecked": "2026-12-31T16:44:07.574Z",
   "lastUpdated": "2026-12-31",
   "priceDate": "2026-12-31",
   "priceSource": "https://eac-finance.com/en/market-summary/",
@@ -37,13 +37,13 @@
     },
     "golden-tex": {
       "lastClose": {
-        "price": 19.2,
+        "price": 19.49,
         "date": "2026-12-31"
       }
     },
     "qalaa": {
       "lastClose": {
-        "price": 0.56,
+        "price": 0.55,
         "date": "2026-12-31"
       },
       "companyEn": "QALA For Financial Investments",
