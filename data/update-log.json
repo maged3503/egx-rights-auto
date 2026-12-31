@@ -1,9 +1,11 @@
 {
-  "lastRun": "2026-12-31T12:37:42.453Z",
-  "status": "ok",
-  "pricesUpdated": 3,
+  "lastRun": "2026-12-31T13:51:11.303Z",
+  "status": "partial",
+  "pricesUpdated": 0,
   "termsUpdated": 4,
   "newIssues": 0,
-  "errors": [],
+  "errors": [
+    "prices: fetch failed"
+  ],
   "dryRun": false
 }
